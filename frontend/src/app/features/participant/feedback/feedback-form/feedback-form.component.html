@@ -1,0 +1,35 @@
+<div class="container">
+    <div class="header-actions">
+        <a routerLink="/participant" class="back-btn">← Back to Dashboard</a>
+    </div>
+    <h2>Give Feedback</h2>
+    <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+        <div class="question">
+            <label>1. Content Quality (1-5)</label>
+            <input type="number" formControlName="q1" min="1" max="5" />
+        </div>
+        <div class="question">
+            <label>2. Instructor Knowledge (1-5)</label>
+            <input type="number" formControlName="q2" min="1" max="5" />
+        </div>
+        <div class="question">
+            <label>3. Pacing (1-5)</label>
+            <input type="number" formControlName="q3" min="1" max="5" />
+        </div>
+        <div class="question">
+            <label>4. Practical Examples (1-5)</label>
+            <input type="number" formControlName="q4" min="1" max="5" />
+        </div>
+        <div class="question">
+            <label>5. Overall Satisfaction (1-5)</label>
+            <input type="number" formControlName="q5" min="1" max="5" />
+        </div>
+
+        <div class="question">
+            <label>Comments</label>
+            <textarea formControlName="comments"></textarea>
+        </div>
+
+        <button type="submit" [disabled]="!feedbackForm.valid">Submit Feedback</button>
+    </form>
+</div>

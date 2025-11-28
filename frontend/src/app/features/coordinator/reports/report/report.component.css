@@ -1,0 +1,233 @@
+.container {
+    padding: 30px;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.content-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-actions {
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #6c757d;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 0.9em;
+    transition: background 0.2s;
+}
+
+.back-btn:hover {
+    background: #5a6268;
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #34495e;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.section {
+    padding: 25px;
+    background: #fdfdfd;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    height: fit-content;
+}
+
+.control-group {
+    margin-bottom: 20px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    width: 100%;
+    background: white;
+}
+
+select:focus {
+    outline: none;
+    border-color: #00bcd4;
+    box-shadow: 0 0 0 2px rgba(0, 188, 212, 0.1);
+}
+
+.report-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border-top: 4px solid #00bcd4;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.report-card h4 {
+    margin-top: 0;
+    color: #00bcd4;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+/* Program Summary Styles */
+.metric-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.metric {
+    text-align: center;
+    flex: 1;
+}
+
+.metric .label {
+    display: block;
+    font-size: 0.85em;
+    color: #7f8c8d;
+    margin-bottom: 5px;
+}
+
+.metric .value {
+    display: block;
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.metric .value.highlight {
+    color: #00bcd4;
+}
+
+.breakdown h5 {
+    margin: 0 0 10px 0;
+    color: #555;
+    font-size: 0.95em;
+}
+
+.breakdown ul {
+    list-style: none;
+    padding: 0;
+}
+
+.breakdown li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.9em;
+    color: #666;
+}
+
+.breakdown li:last-child {
+    border-bottom: none;
+}
+
+.breakdown .rating {
+    font-weight: 600;
+    color: #333;
+    background: #e0f7fa;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* Faculty Performance Styles */
+.metric-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.metric-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 6px;
+}
+
+.metric-item .label {
+    color: #666;
+    font-weight: 500;
+}
+
+.metric-item .value {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.metric-item.highlight-row {
+    background: #e0f7fa;
+    border: 1px solid #b2ebf2;
+}
+
+.metric-item.highlight-row .label {
+    color: #006064;
+}
+
+.metric-item.highlight-row .value {
+    color: #00838f;
+    font-size: 1.1em;
+}
+
+.loading {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-style: italic;
+}

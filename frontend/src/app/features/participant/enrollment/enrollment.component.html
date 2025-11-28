@@ -1,0 +1,41 @@
+<div class="container">
+    <div class="header-actions">
+        <a routerLink="/participant" class="back-btn">← Back to Dashboard</a>
+    </div>
+    <div class="page-header">
+        <h2>Available Programs</h2>
+        <p>Browse and enroll in upcoming training programs.</p>
+    </div>
+
+    <div class="program-grid">
+        <div class="program-card" *ngFor="let p of programs">
+            <div class="card-header">
+                <h3>{{p.course?.title}}</h3>
+                <span class="status-badge" [ngClass]="p.status.toLowerCase()">{{p.status}}</span>
+            </div>
+            <div class="card-body">
+                <p class="description">{{p.course?.description || 'No description available.'}}</p>
+                <div class="details">
+                    <div class="detail-item">
+                        <span class="label">📅 Date:</span>
+                        <span class="value">{{p.startDate | date:'mediumDate'}}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">📍 Location:</span>
+                        <span class="value">{{p.location}}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">👥 Capacity:</span>
+                        <span class="value">{{p.enrolledParticipants?.length || 0}} / {{p.capacity}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button *ngIf="canEnroll(p)" (click)="enroll(p._id)" class="enroll-btn">Enroll Now</button>
+                <button *ngIf="!canEnroll(p)" disabled class="disabled-btn">
+                    {{ getStatusText(p) }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

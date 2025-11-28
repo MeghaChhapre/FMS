@@ -1,0 +1,52 @@
+<div class="container">
+    <div class="content-card">
+        <div class="header-actions">
+            <a routerLink="/coordinator" class="back-btn">← Back to Dashboard</a>
+        </div>
+        <h2>Faculties</h2>
+
+        <div class="form-container">
+            <h3>{{ editMode ? 'Edit Faculty' : 'Add Faculty' }}</h3>
+            <form [formGroup]="facultyForm" (ngSubmit)="onSubmit()">
+                <input formControlName="name" placeholder="Name" />
+                <input formControlName="email" placeholder="Email" />
+                <input formControlName="skills" placeholder="Skills (comma separated)" />
+                <button type="submit" [disabled]="!facultyForm.valid">{{ editMode ? 'Update' : 'Add' }}</button>
+                <button type="button" *ngIf="editMode" (click)="resetForm()" style="margin-left: 10px;">Cancel</button>
+            </form>
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="Search by skill" (input)="onSearch($event)" />
+        </div>
+
+        <div class="table-responsive">
+            <table class="faculty-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Skills</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let faculty of faculties">
+                        <td><strong>{{faculty.name}}</strong></td>
+                        <td>{{faculty.email}}</td>
+                        <td>
+                            <span class="skill-tag" *ngFor="let skill of faculty.skills">{{skill}}</span>
+                        </td>
+                        <td class="actions-cell">
+                            <button class="action-btn edit-btn" (click)="editFaculty(faculty)">Edit</button>
+                            <button class="action-btn delete-btn" (click)="deleteFaculty(faculty._id)">Delete</button>
+                        </td>
+                    </tr>
+                    <tr *ngIf="faculties.length === 0">
+                        <td colspan="4" class="no-data">No faculties found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

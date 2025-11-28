@@ -1,0 +1,58 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Coordinator Dashboard</h1>
+    <button (click)="logout()" class="logout-btn">Logout</button>
+  </header>
+  
+  <div class="dashboard-grid">
+    <!-- Card 1: Manage Courses -->
+    <div class="dashboard-card action-card course-card">
+      <div class="card-content">
+        <div class="icon-circle">📚</div>
+        <h2>Manage Courses</h2>
+        <p>Create, update, and organize course curriculum and materials.</p>
+        <a routerLink="/coordinator/courses" class="primary-btn">Go to Courses</a>
+      </div>
+    </div>
+
+    <!-- Card 2: Manage Faculties -->
+    <div class="dashboard-card action-card faculty-card">
+      <div class="card-content">
+        <div class="icon-circle">👨‍🏫</div>
+        <h2>Manage Faculties</h2>
+        <p>Oversee faculty members, assignments, and profiles.</p>
+        <a routerLink="/coordinator/faculties" class="primary-btn">Go to Faculties</a>
+      </div>
+    </div>
+
+    <!-- Card 3: Manage Programs -->
+    <div class="dashboard-card action-card program-card">
+      <div class="card-content">
+        <div class="icon-circle">📅</div>
+        <h2>Manage Programs</h2>
+        <p>Schedule and manage training programs and sessions.</p>
+        <a routerLink="/coordinator/programs" class="primary-btn">Go to Programs</a>
+      </div>
+    </div>
+
+    <!-- Card 4: Enrollments -->
+    <div class="dashboard-card action-card enrollment-card">
+      <div class="card-content">
+        <div class="icon-circle">📝</div>
+        <h2>Enrollments</h2>
+        <p>Enroll participants in programs and manage enrollments.</p>
+        <a routerLink="/coordinator/enrollments" class="primary-btn">Manage Enrollments</a>
+      </div>
+    </div>
+
+    <!-- Card 5: View Reports -->
+    <div class="dashboard-card action-card report-card">
+      <div class="card-content">
+        <div class="icon-circle">📊</div>
+        <h2>View Reports</h2>
+        <p>Analyze feedback, attendance, and performance metrics.</p>
+        <a routerLink="/coordinator/reports" class="primary-btn">View Reports</a>
+      </div>
+    </div>
+  </div>
+</div>

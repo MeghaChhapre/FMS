@@ -1,0 +1,57 @@
+<div class="container">
+    <div class="content-card">
+        <div class="header-actions">
+            <a routerLink="/coordinator" class="back-btn">← Back to Dashboard</a>
+        </div>
+        <h2>Enrollments</h2>
+
+        <div class="form-container">
+            <h3>Enroll Participant in Program</h3>
+            <form [formGroup]="enrollForm" (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label>Select Training Program*</label>
+                    <select formControlName="programId">
+                        <option value="">Select Program</option>
+                        <option *ngFor="let p of programs" [value]="p._id">{{p.course?.title}} ({{p.startDate | date}})
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Participant*</label>
+                    <select formControlName="participantId">
+                        <option value="">Select Participant</option>
+                        <option *ngFor="let u of participants" [value]="u._id">{{u.name}} ({{u.email}})</option>
+                    </select>
+                </div>
+
+                <button type="submit" [disabled]="!enrollForm.valid" class="enroll-btn">Enroll Participant</button>
+                <p *ngIf="message" [class]="messageType">{{message}}</p>
+            </form>
+        </div>
+
+        <div class="list-container">
+            <h3>Training Programs & Enrolled Participants</h3>
+            <div class="accordion">
+                <div *ngFor="let program of programs" class="accordion-item">
+                    <div class="accordion-header" (click)="toggleAccordion(program._id)">
+                        <span class="program-title">{{program.course?.title}}</span>
+                        <span class="enrollment-count">{{program.course?.code}} | Enrolled:
+                            {{program.enrolledParticipants?.length || 0}} / {{program.capacity}}</span>
+                        <span class="arrow" [class.open]="openProgramId === program._id">▼</span>
+                    </div>
+                    <div class="accordion-content" *ngIf="openProgramId === program._id">
+                        <ul *ngIf="program.enrolledParticipants?.length > 0; else noParticipants">
+                            <li *ngFor="let p of program.enrolledParticipants">
+                                {{p.name}} ({{p.email}})
+                            </li>
+                        </ul>
+                        <ng-template #noParticipants>
+                            <p class="no-data">No participants enrolled yet.</p>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

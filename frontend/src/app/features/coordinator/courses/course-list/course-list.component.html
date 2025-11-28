@@ -1,0 +1,49 @@
+<div class="container">
+    <div class="content-card">
+        <div class="header-actions">
+            <a routerLink="/coordinator" class="back-btn">← Back to Dashboard</a>
+        </div>
+        <h2>Courses</h2>
+
+        <div class="form-container">
+            <h3>{{ editMode ? 'Edit Course' : 'Add Course' }}</h3>
+            <form [formGroup]="courseForm" (ngSubmit)="onSubmit()">
+                <input formControlName="code" placeholder="Course Code" />
+                <input formControlName="title" placeholder="Course Title" />
+                <input formControlName="duration" placeholder="Duration" />
+                <input formControlName="description" placeholder="Description" />
+                <button type="submit" [disabled]="!courseForm.valid">{{ editMode ? 'Update' : 'Add' }}</button>
+                <button type="button" *ngIf="editMode" (click)="resetForm()" style="margin-left: 10px;">Cancel</button>
+            </form>
+        </div>
+
+        <div class="table-responsive">
+            <table class="course-table">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Title</th>
+                        <th>Duration</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let course of courses">
+                        <td><strong>{{course.code}}</strong></td>
+                        <td>{{course.title}}</td>
+                        <td>{{course.duration}}</td>
+                        <td>{{course.description}}</td>
+                        <td class="actions-cell">
+                            <button class="action-btn edit-btn" (click)="editCourse(course)">Edit</button>
+                            <button class="action-btn delete-btn" (click)="deleteCourse(course._id)">Delete</button>
+                        </td>
+                    </tr>
+                    <tr *ngIf="courses.length === 0">
+                        <td colspan="5" class="no-data">No courses available. Add one above!</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

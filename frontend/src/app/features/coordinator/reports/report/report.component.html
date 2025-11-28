@@ -1,0 +1,97 @@
+<div class="container">
+    <div class="content-card">
+        <div class="header-actions">
+            <a routerLink="/coordinator" class="back-btn">← Back to Dashboard</a>
+        </div>
+        <h2>Reports</h2>
+
+        <div class="reports-grid">
+            <!-- Program Summary Section -->
+            <div class="section">
+                <h3>Program Summary</h3>
+                <div class="control-group">
+                    <label>Select Program</label>
+                    <select [(ngModel)]="selectedProgramId" (change)="loadProgramReport()">
+                        <option value="">Select Program</option>
+                        <option *ngFor="let p of programs" [value]="p._id">{{p.course?.title}} ({{p.startDate | date}})
+                        </option>
+                    </select>
+                </div>
+
+                <div *ngIf="programReport" class="report-card">
+                    <h4>{{programReport.courseTitle || 'Program Report'}}</h4>
+
+                    <div class="metric-row">
+                        <div class="metric">
+                            <span class="label">Total Feedback</span>
+                            <span class="value">{{programReport.totalFeedbacks}}</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">Overall Average</span>
+                            <span class="value highlight">{{programReport.overallAverage | number:'1.1-2'}} / 5</span>
+                        </div>
+                    </div>
+
+                    <div class="breakdown">
+                        <h5>Parameter Breakdown</h5>
+                        <ul>
+                            <li>
+                                <span>Content Quality</span>
+                                <span class="rating">{{programReport.averages?.q1 | number:'1.1-2'}}</span>
+                            </li>
+                            <li>
+                                <span>Instructor Knowledge</span>
+                                <span class="rating">{{programReport.averages?.q2 | number:'1.1-2'}}</span>
+                            </li>
+                            <li>
+                                <span>Pacing</span>
+                                <span class="rating">{{programReport.averages?.q3 | number:'1.1-2'}}</span>
+                            </li>
+                            <li>
+                                <span>Practical Examples</span>
+                                <span class="rating">{{programReport.averages?.q4 | number:'1.1-2'}}</span>
+                            </li>
+                            <li>
+                                <span>Overall Satisfaction</span>
+                                <span class="rating">{{programReport.averages?.q5 | number:'1.1-2'}}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div *ngIf="!programReport && selectedProgramId" class="loading">Loading...</div>
+            </div>
+
+            <!-- Faculty Performance Section -->
+            <div class="section">
+                <h3>Faculty Performance</h3>
+                <div class="control-group">
+                    <label>Select Faculty</label>
+                    <select [(ngModel)]="selectedFacultyId" (change)="loadFacultyReport()">
+                        <option value="">Select Faculty</option>
+                        <option *ngFor="let f of faculties" [value]="f._id">{{f.name}}</option>
+                    </select>
+                </div>
+
+                <div *ngIf="facultyReport" class="report-card">
+                    <h4>{{getFacultyName(selectedFacultyId)}}</h4>
+
+                    <div class="metric-list">
+                        <div class="metric-item">
+                            <span class="label">Total Programs</span>
+                            <span class="value">{{facultyReport.totalPrograms}}</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="label">Total Feedback</span>
+                            <span class="value">{{facultyReport.totalFeedbacks}}</span>
+                        </div>
+                        <div class="metric-item highlight-row">
+                            <span class="label">Overall Rating</span>
+                            <span class="value">{{facultyReport.overallAverage | number:'1.1-2'}} / 5</span>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="!facultyReport && selectedFacultyId" class="loading">Loading...</div>
+            </div>
+        </div>
+    </div>
+</div>
