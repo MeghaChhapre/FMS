@@ -1,9 +1,9 @@
 const Feedback = require('../models/feedbackModel');
 const Program = require('../models/programModel');
 
-// @desc    Submit feedback
-// @route   POST /api/programs/:id/feedback
-// @access  Private (Participant)
+//   Submit feedback
+//    POST /api/programs/:id/feedback
+// access   (Participant)
 const submitFeedback = async (req, res) => {
     const { ratings, comments } = req.body;
     const programId = req.params.id;
@@ -43,9 +43,9 @@ const submitFeedback = async (req, res) => {
     }
 };
 
-// @desc    Get feedback for a program (Aggregated)
-// @route   GET /api/programs/:id/feedback
-// @access  Private (Coordinator)
+//    Get feedback for a program (Aggregated)
+//  GET /api/programs/:id/feedback
+// access   (Coordinator)
 const getProgramFeedback = async (req, res) => {
     try {
         const feedbacks = await Feedback.find({ program: req.params.id }).populate('participant', 'name');
@@ -55,9 +55,9 @@ const getProgramFeedback = async (req, res) => {
     }
 };
 
-// @desc    Get my feedback
-// @route   GET /api/feedback/my-feedback
-// @access  Private (Participant)
+//     Get my feedback
+//    GET /api/feedback/my-feedback
+// access   (Participant)
 const getMyFeedback = async (req, res) => {
     try {
         const feedbacks = await Feedback.find({ participant: req.user._id })
